@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,17 +29,24 @@ jobs:
         with:
           channel: stable
 
+      - name: Crear estructura Flutter y Android
+        run: flutter create --platforms=android --project-name ff2025_aronlive .
+
       - name: Crear estructura Flutter
   run: flutter create --platforms=android --project-name ff2025_aronlive .
 
 - name: Preparar proyecto
   run: flutter pub get
 
-      - name: Compilar APK
-        run: flutter build apk --release --target-platform android-arm,android-arm64
+      - name: Compilar APK 32 bits
+        run: flutter build apk --release --target-platform android-arm
+
+      - name: Compilar APK 64 bits
+        run: flutter build apk --release --target-platform android-arm64
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: FF2025-ARONLIVE
           path: build/app/outputs/flutter-apk/*.apk
+
