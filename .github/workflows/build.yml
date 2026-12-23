@@ -26,8 +26,11 @@ jobs:
         with:
           channel: stable
 
-      - name: Preparar proyecto
-        run: flutter pub get
+      - name: Crear estructura Flutter
+  run: flutter create --platforms=android --project-name ff2025_aronlive .
+
+- name: Preparar proyecto
+  run: flutter pub get
 
       - name: Compilar APK
         run: flutter build apk --release --target-platform android-arm,android-arm64
