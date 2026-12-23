@@ -1,0 +1,39 @@
+
+name: Build FF2025 ARONLIVE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Preparar proyecto
+        run: flutter pub get
+
+      - name: Compilar APK
+        run: flutter build apk --release --target-platform android-arm,android-arm64
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FF2025-ARONLIVE
+          path: build/app/outputs/flutter-apk/*.apk
